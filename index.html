@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="用同一个动画对比 Motion 的运动曲线，理解加速、减速和过冲，以及什么时候使用它们。">
+  <title>Motion 曲线对照</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header class="page-header">
+      <div><h1>Motion 曲线对照</h1><p>让同一个小球走同样的距离，看看不同曲线如何改变它的节奏。</p></div>
+      <span class="header-note">9 种曲线 · 一起观察</span>
+    </header>
+    <section class="transport" aria-label="同步播放控制">
+      <div class="play-controls"><button id="play" class="primary" type="button">同时播放</button><button id="reset" type="button">回到起点</button></div>
+      <label class="duration-control" for="duration"><span>时长 <output id="duration-label">1.0 秒</output></span><input id="duration" type="range" min="200" max="2000" step="100" value="1000"></label>
+      <label class="time-control" for="time"><span>拖动时间，观察同一刻 <output id="time-label">0%</output></span><input id="time" type="range" min="0" max="1000" step="1" value="0"></label>
+    </section>
+    <div class="lab-layout">
+      <section class="comparison" aria-label="九种曲线的相同动画对比">
+        <div class="comparison-head"><span>运动曲线</span><span>时间 → 进度</span><span>相同起点，相同终点</span></div>
+        <div id="preset-list"></div>
+        <p class="table-tip">点曲线名称查看用法。曲线越陡，小球越快；曲线变平，小球慢下来。</p>
+      </section>
+      <aside class="detail" aria-labelledby="detail-title">
+        <div class="detail-heading"><span id="detail-kicker">先快后慢</span><h2 id="detail-title">Ease out</h2></div>
+        <div class="graph-wrap" id="graph-wrap"><svg id="detail-graph" viewBox="0 0 320 270" role="img" aria-label="时间与运动进度曲线"></svg><button class="handle" id="handle-1" type="button" aria-label="起点控制点，方向键调整" hidden></button><button class="handle" id="handle-2" type="button" aria-label="终点控制点，方向键调整" hidden></button></div>
+        <div class="readout"><span>时间 <strong id="read-time">0%</strong></span><span>运动进度 <strong id="read-progress">0%</strong></span></div>
+        <div id="custom-editor" hidden><div class="point-inputs"><label>X₁<input id="x1" type="number" min="0" max="1" step="0.05" value="0.5"></label><label>Y₁<input id="y1" type="number" min="-0.5" max="1.5" step="0.05" value="0"></label><label>X₂<input id="x2" type="number" min="0" max="1" step="0.05" value="0.5"></label><label>Y₂<input id="y2" type="number" min="-0.5" max="1.5" step="0.05" value="1"></label></div><p class="editor-tip">拖动蓝色控制点或输入数值。X 控制时间，Y 控制进度；Y 超出 0–1 可以产生回拉或过冲。</p><button id="custom-reset" type="button" class="text-button">恢复截图中的 0.5, 0, 0.5, 1</button></div>
+        <p class="detail-feel" id="detail-feel"></p>
+        <div class="guidance"><h3>什么时候用</h3><p id="detail-use"></p><h3>什么时候换一种</h3><p id="detail-avoid"></p></div>
+        <div class="code-block"><div class="code-heading"><span>曲线参数</span><button id="copy" class="text-button" type="button">复制 CSS</button></div><code id="detail-code"></code></div>
+        <p class="duration-note" id="detail-duration"></p>
+      </aside>
+    </div>
+    <section class="learning-notes" aria-label="理解曲线的三个要点">
+      <article><h2>进度不等于速度</h2><p>横轴是时间，纵轴是走过的距离比例。小球位置看纵轴，速度看曲线的斜率。50% 的时间，不一定走完 50% 的距离。</p></article>
+      <article><h2>Back 是一次回拉</h2><p>进度低于 0%，会退到起点后面；超过 100%，会越过终点再回来。Spring 则根据弹性和阻尼，可以多次往返。</p></article>
+      <article><h2>先按场景选，再调节奏</h2><p>进入用 Ease out，离开用 Ease in，位置切换试 Ease in and out。想要活泼的弹出，再试 Ease out back。</p></article>
+    </section>
+    <footer><p>播放只运行一次，所有行共享同一时间轴。1 秒便于看清差别；日常界面的小动作通常更短。</p><p>同名曲线采用常见的 Bézier 写法；与 Motion 对齐时，可把面板里的实际数值填到 Custom bezier。</p><p id="reduced-note" hidden>已启用减少动态效果：拖动时间查看位置，或主动点击播放来观察。</p></footer>
+    <p id="status" class="sr-only" role="status" aria-live="polite"></p>
+  </main>
+</body>
+</html>
